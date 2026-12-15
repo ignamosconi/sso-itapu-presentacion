@@ -1,4 +1,4 @@
-name: Deploy a GitHub Pages
+name: Deploy a Pages
 
 on:
   push:
@@ -21,12 +21,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v5
 
-      - name: Preparar el sitio
+      - name: Armar el sitio
         run: |
           mkdir _site
           cp sso-itapu-presentacion.html _site/index.html
+          test -s _site/index.html   # falla si queda vacío
+          ls -l _site
 
       - uses: actions/configure-pages@v6
 
@@ -34,6 +36,5 @@ jobs:
         with:
           path: _site
 
-      - name: Publicar
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v5
